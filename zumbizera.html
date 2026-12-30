@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -115,15 +114,17 @@
 
   <h1>Privacy Policy</h1>
   <p class="updated">
-    Zumbizera · Last updated: November 3, 2026
+    Zumbizera · Last updated: December 30, 2026
   </p>
 
   <p>
     This Privacy Policy explains how the
     <strong>Zumbizera</strong> game handles information
-    when you use it. The game is designed for multiplayer
-    entertainment and uses Google Firebase services
-    to support gameplay.
+    when you use it. You can play alone against bots or
+    with friends in rooms joined by a code. The game shows
+    ads through Google AdMob, offers optional purchases
+    through Google Play, and uses Google Firebase and
+    PeerJS to connect friends' rooms.
   </p>
 
   <h2>1. Registration and Personal Information</h2>
@@ -131,99 +132,219 @@
   <p>
     Zumbizera does not require conventional registration
     and does not ask players to provide their full name,
-    email address, phone number, home address, personal
-    identification documents, or payment information
-    to use the game.
+    email address, phone number, home address, or personal
+    identification documents.
   </p>
 
   <p>
-    The app does not request access to your location,
-    contacts, photos, or address book.
+    The app does not request access to your precise
+    location, contacts, camera, microphone, photos, or
+    files. It uses internet and network access (for ads,
+    purchases, and friends' rooms) and vibration.
   </p>
 
-  <h2>2. Anonymous Authentication</h2>
+  <h2>2. Data Stored on Your Device</h2>
 
   <p>
-    The game uses <strong>Firebase Authentication</strong>,
-    provided by Google, through its anonymous authentication
-    feature. This service creates an anonymous account
-    and a unique technical identifier (UID) to authenticate
-    the player and support multiplayer rooms.
-  </p>
-
-  <p>
-    This identifier does not, by itself, represent the
-    player's name, email address, or phone number.
-    The UID is used for game operations and may be stored
-    in multiplayer room records in Cloud Firestore.
-  </p>
-
-  <h2>3. Username</h2>
-
-  <p>
-    Players may choose a username (nickname) to use in
-    the game. The nickname is checked by an automatic
-    filter for prohibited words and is stored only on
-    the player's device using the app's local storage
-    (LocalStorage).
-  </p>
-
-  <p>
-    The nickname is not sent to Cloud Firestore and is
-    not used to create an account containing the player's
-    real-world identity. We recommend that players do
-    not use personal information as their nickname.
-  </p>
-
-  <h2>4. Multiplayer Room Data</h2>
-
-  <p>
-    Zumbizera uses <strong>Google Cloud Firestore</strong>
-    to create and manage public and private multiplayer
-    rooms. For this purpose, technical information related
-    to rooms may be processed and stored, including:
+    The game saves the following information on your
+    device, using the app's local storage:
   </p>
 
   <ul>
-    <li>Room code or identifier;</li>
-    <li>Host technical identifier (hostPeerId);</li>
-    <li>Host's anonymous Firebase UID (hostUid);</li>
-    <li>Host activity information (hostHeartbeat);</li>
-    <li>Number of players (playerCount);</li>
-    <li>Room status (status);</li>
-    <li>Room creation date and time (createdAt);</li>
-    <li>Whether the room is public or private (isPublic).</li>
+    <li>The nickname you choose, if any, and your character;</li>
+    <li>Your match and sound settings;</li>
+    <li>The outfit items you unlocked or bought and the ones you are wearing;</li>
+    <li>The number of matches played and the time of the last ad, used to limit how often ads appear;</li>
+    <li>A random key that lets you return to a friends' room if your connection drops.</li>
   </ul>
 
   <p>
-    This information is used to create, find, authenticate
-    access to, and operate multiplayer rooms. The room
-    data stored in Firestore does not include the
-    player's nickname.
+    The game does not include this information in Android
+    backups. The game language is chosen from your device's
+    language settings, and this happens on your device.
   </p>
 
-  <h2>5. Communication Between Players</h2>
+  <h2>3. Playing with Friends</h2>
+
+  <p>
+    The services in this section are used only when you
+    create or join a friends' room. They are not used when
+    you play alone.
+  </p>
+
+  <p>
+    <strong>Anonymous authentication.</strong> The game uses
+    Firebase Authentication, provided by Google, to create
+    an anonymous technical identifier (UID). It is not
+    linked by us to your name, email address, or phone number.
+  </p>
+
+  <p>
+    <strong>Room record.</strong> Google Cloud Firestore
+    stores the technical information needed to find a room:
+  </p>
+
+  <ul>
+    <li>Room code;</li>
+    <li>Host's technical connection identifier (hostPeerId);</li>
+    <li>Host's anonymous Firebase UID (hostUid);</li>
+    <li>Time of the host's last activity (hostHeartbeat);</li>
+    <li>Number of players (playerCount);</li>
+    <li>Room status (status);</li>
+    <li>Room creation date and time (createdAt);</li>
+    <li>An indication that the room is not public (isPublic).</li>
+  </ul>
+
+  <p>
+    Nicknames are not stored in this record. Rooms are not
+    listed publicly: players join using the room code.
+  </p>
+
+  <p>
+    <strong>Connection between devices.</strong> The game
+    uses PeerJS, a third-party connection service, and a
+    Google connection server to help the devices in a room
+    find each other. Match data then travels over an
+    encrypted connection, directly between devices whenever
+    possible or through a PeerJS relay server when a direct
+    connection is not possible. To make this work, your IP
+    address and technical connection information are
+    processed by these services and may be visible to the
+    devices of the other players in the room.
+  </p>
+
+  <p>
+    <strong>What other players receive.</strong> The devices
+    in the room receive your nickname, character, outfit,
+    connection status, and in-game actions. The random
+    return key described in Section 2 is sent to the host's
+    device. We do not store this information on a server.
+  </p>
+
+  <p>
+    The nickname is optional and is checked by an automatic
+    filter for prohibited words. Please do not use your real
+    name or other personal information as a nickname, and
+    share room codes only with people you know.
+  </p>
+
+  <h2>4. Communication Between Players</h2>
 
   <p>
     Zumbizera does not provide text chat, voice chat,
-    messaging, emoji sending, or other content-sharing
-    features between players through these means.
+    messaging, or features for sending photos, videos, or
+    files. The only free text other players can see is the
+    nickname.
   </p>
 
-  <h2>6. Third-Party Services</h2>
+  <h2>5. Advertising (Google AdMob)</h2>
 
   <p>
-    The game uses services provided by Google Firebase,
-    including Firebase Authentication and Cloud Firestore.
-    When these services are used, technical information
-    necessary for authentication, security, and
-    infrastructure operation may be processed by Google,
-    subject to Google's own terms and privacy policies.
+    The game uses <strong>Google AdMob</strong> to show two
+    types of ads:
   </p>
 
-  <p>For more information, please see:</p>
+  <ul>
+    <li>
+      Full-screen ads that may appear at the end of some solo
+      matches. They are not shown in friends' rooms;
+    </li>
+    <li>
+      Optional rewarded videos, which play only when you
+      choose to watch one to unlock an outfit item.
+    </li>
+  </ul>
+
+  <p>
+    <strong>We request only non-personalized ads.</strong>
+    Our ad requests are marked as child-directed and limited
+    to ads rated for general audiences. The app does not
+    have permission to use your device's advertising ID.
+  </p>
+
+  <p>
+    Even without personalized ads, the Google Mobile Ads SDK
+    may automatically collect and process:
+  </p>
 
   <ul>
+    <li>IP address, which may be used to estimate your approximate location;</li>
+    <li>Device and app information, such as device model, system version, and language;</li>
+    <li>Technical identifiers other than the advertising ID, such as the app set ID;</li>
+    <li>Interactions with the app and ads, such as views and taps;</li>
+    <li>Diagnostic and performance information.</li>
+  </ul>
+
+  <p>
+    Google uses this information to deliver and measure ads,
+    limit repetition, and prevent fraud and abuse, under its
+    own terms and privacy policies.
+  </p>
+
+  <h2>6. Purchases (Google Play)</h2>
+
+  <p>
+    The game offers optional one-time purchases: removing the
+    ads shown at the end of matches and packs of outfit items.
+    Outfit items are only visual and give no advantage in the
+    game. After ads are removed, rewarded videos remain
+    available if you choose to watch them.
+  </p>
+
+  <p>
+    Payments are processed by <strong>Google Play</strong>.
+    We do not receive your card number or other payment
+    details. The game checks with Google Play which products
+    your Google account owns so it can deliver and restore
+    them. Google also provides us with order information,
+    such as the order number, product, date, price, and
+    country, for support, refunds, and accounting.
+  </p>
+
+  <h2>7. Your Choices</h2>
+
+  <ul>
+    <li>
+      <strong>Play alone:</strong> the friends' room services
+      described in Section 3 are not used in solo matches.
+    </li>
+    <li>
+      <strong>Rewarded videos and purchases:</strong> both are
+      optional and are not required to play.
+    </li>
+    <li>
+      <strong>Consent:</strong> where required, a Google
+      consent message may be shown before ads are requested.
+      When applicable, you can review your choice in the
+      game's settings, under <strong>Ad privacy</strong>.
+    </li>
+  </ul>
+
+  <h2>8. Third-Party Services</h2>
+
+  <p>
+    The services below process information under their own
+    terms and may do so on servers outside your country:
+  </p>
+
+  <ul>
+    <li>
+      <a href="https://policies.google.com/privacy"
+         target="_blank"
+         rel="noopener noreferrer">
+        Google Privacy Policy
+      </a>
+      (AdMob, Google Play, and Firebase)
+    </li>
+
+    <li>
+      <a href="https://policies.google.com/technologies/partner-sites"
+         target="_blank"
+         rel="noopener noreferrer">
+        How Google uses information from sites or apps that use its services
+      </a>
+    </li>
+
     <li>
       <a href="https://firebase.google.com/support/privacy"
          target="_blank"
@@ -233,53 +354,104 @@
     </li>
 
     <li>
-      <a href="https://policies.google.com/privacy"
+      <a href="https://peerjs.com/"
          target="_blank"
          rel="noopener noreferrer">
-        Google Privacy Policy
+        PeerJS
       </a>
     </li>
   </ul>
 
   <p>
-    The developer does not sell players' data or share
-    it with third parties for targeted advertising.
+    The developer does not sell players' data and does not
+    use it to build advertising profiles.
   </p>
 
-  <h2>7. Data Storage and Security</h2>
+  <h2>9. Data Retention and Deletion</h2>
+
+  <ul>
+    <li>
+      <strong>On your device:</strong> data stays until you
+      clear the app's data or uninstall the game. Items
+      unlocked with videos are lost when this happens;
+      purchases can be restored through the same Google
+      account.
+    </li>
+    <li>
+      <strong>Room records:</strong> the game asks for the
+      record to be deleted when the host leaves and no other
+      player is connected. If the app closes unexpectedly or loses its
+      connection, the record may remain until its code is
+      reused or we remove it.
+    </li>
+    <li>
+      <strong>Anonymous UID:</strong> it may remain in Firebase
+      Authentication until it is deleted. Clearing the app's
+      data removes it from your device.
+    </li>
+    <li>
+      <strong>Ads and purchases:</strong> Google retains this
+      information according to its own policies and legal
+      obligations.
+    </li>
+  </ul>
 
   <p>
-    The nickname is stored locally on the player's device.
-    Technical identifiers and data required for multiplayer
-    rooms are processed through Firebase services.
+    You can ask us to delete information under our control
+    using the contact below. Because the game does not ask
+    for your identity, we may need details such as the room
+    code and the approximate date and time to find a record,
+    and in some cases we may be unable to link a record to you.
+  </p>
+
+  <h2>10. Your Rights</h2>
+
+  <p>
+    Depending on where you live, you may have the right to
+    request access to, correction of, or deletion of your
+    personal information, to object to its use, or to contact
+    your local data protection authority. To make a request,
+    use the contact below.
+  </p>
+
+  <h2>11. Security</h2>
+
+  <p>
+    Connections to the services described in this policy are
+    encrypted, and security rules control access to room
+    records. However, no storage or transmission system can
+    be guaranteed to be completely secure.
+  </p>
+
+  <h2>12. Children's Privacy</h2>
+
+  <p>
+    The game does not ask players for their name, email
+    address, age, or other contact information. Because it
+    may appeal to younger players, all ad requests are marked
+    as child-directed, and ads are not personalized.
   </p>
 
   <p>
-    Cloud Firestore security rules are used to control
-    access to room information. However, no storage or
-    transmission system can be guaranteed to be
-    completely secure.
+    Parents and guardians should help children choose a
+    nickname that does not identify them and supervise
+    friends' rooms and purchases. Google Play offers parental
+    controls and purchase authentication. If you believe a
+    child has provided personal information through the game,
+    contact us so we can review and delete information under
+    our control.
   </p>
 
-  <h2>8. Advertising and Tracking</h2>
+  <h2>13. Earlier Versions</h2>
 
   <p>
-    Zumbizera does not use the information described in
-    this policy to build advertising profiles or track
-    player behavior for targeted advertising.
+    This policy describes version 2.0 and later. Versions
+    before 2.0 did not include ads or purchases and also
+    offered public rooms, which used the same type of room
+    record described in Section 3.
   </p>
 
-  <h2>9. Children's Privacy</h2>
-
-  <p>
-    Zumbizera does not ask players to provide personal
-    information to create an account or play the game.
-    Children's use of the game should comply with the
-    app store's age rating and applicable guidance from
-    parents or legal guardians.
-  </p>
-
-  <h2>10. Changes to This Privacy Policy</h2>
+  <h2>14. Changes to This Privacy Policy</h2>
 
   <p>
     This Privacy Policy may be updated to reflect changes
@@ -288,7 +460,7 @@
     on this page, together with its latest update date.
   </p>
 
-  <h2>11. Contact</h2>
+  <h2>15. Contact</h2>
 
   <div class="contact">
     <p>
@@ -303,7 +475,7 @@
 
     <p>
       <strong>Email:</strong>
-      landowskiapps@gmail.com
+      <a href="mailto:landowskiapps@gmail.com">landowskiapps@gmail.com</a>
     </p>
   </div>
 
